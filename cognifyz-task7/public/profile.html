@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>GitHub Profile</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+      background-color: #0d1117;
+      color: #c9d1d9;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+    .card {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 12px;
+      padding: 40px;
+      width: 320px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+    img {
+      border-radius: 50%;
+      width: 120px;
+      margin-bottom: 20px;
+      border: 2px solid #30363d;
+    }
+    h2 {
+      margin-bottom: 10px;
+    }
+    p {
+      color: #8b949e;
+      margin: 6px 0;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background: #238636;
+      border: none;
+      color: white;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button:hover {
+      background: #2ea043;
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="profile">
+    <p>Loading profile...</p>
+  </div>
+
+  <button onclick="logout()">Logout</button>
+
+  <script>
+    async function fetchProfile() {
+      const res = await fetch("/api/github/profile");
+      if (res.ok) {
+        const data = await res.json();
+        document.getElementById("profile").innerHTML = `
+          <img src="${data.avatar_url}" alt="Avatar" />
+          <h2>${data.name || data.login}</h2>
+          <p>${data.bio || "No bio available"}</p>
+          <p><strong>Public Repos:</strong> ${data.public_repos}</p>
+        `;
+      } else {
+        document.getElementById("profile").innerHTML =
+          "<p>Failed to load profile.</p>";
+      }
+    }
+
+    function logout() {
+      window.location.href = "/logout";
+    }
+
+    fetchProfile();
+  </script>
+</body>
+</html>

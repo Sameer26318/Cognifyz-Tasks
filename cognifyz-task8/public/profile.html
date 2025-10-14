@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GitHub Profile</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f6f8fa; /* GitHub-like background */
+      color: #0d1117; /* Black/dark text for GitHub style */
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      padding: 50px 20px;
+    }
+    .profile-card {
+      background: #fff; /* White card */
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      padding: 30px;
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+    }
+    .profile-card img {
+      border-radius: 50%;
+      width: 120px;
+      height: 120px;
+      margin-bottom: 15px;
+    }
+    .profile-card h2 {
+      margin: 10px 0;
+      color: #0d1117; /* Dark text */
+    }
+    .profile-card p {
+      color: #24292f; /* Slightly lighter dark text */
+      font-size: 14px;
+    }
+    .stats {
+      display: flex;
+      justify-content: space-around;
+      margin: 20px 0;
+    }
+    .stats div {
+      text-align: center;
+    }
+    .stats div span {
+      display: block;
+      font-weight: bold;
+      font-size: 16px;
+      color: #0d1117; /* Dark text */
+    }
+    .logout-btn {
+      background: #24292f;
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      display: inline-block;
+      margin-top: 10px;
+    }
+    .logout-btn:hover {
+      background: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="profile-card" id="profile-card">
+    <p>Loading profile...</p>
+  </div>
+
+  <script>
+    async function fetchProfile() {
+      try {
+        const res = await fetch('/api/profile');
+        if (!res.ok) {
+          document.getElementById('profile-card').innerHTML = `<p>Error fetching profile. Are you logged in?</p>`;
+          return;
+        }
+        const data = await res.json();
+
+        const cardHTML = `
+          <img src="${data.avatar_url}" alt="${data.login}">
+          <h2>${data.name || data.login}</h2>
+          <p>${data.bio || ''}</p>
+
+          <div class="stats">
+            <div>
+              <span>${data.public_repos}</span>
+              Repos
+            </div>
+            <div>
+              <span>${data.followers}</span>
+              Followers
+            </div>
+            <div>
+              <span>${data.following}</span>
+              Following
+            </div>
+          </div>
+
+          <a href="/logout" class="logout-btn">Logout</a>
+        `;
+
+        document.getElementById('profile-card').innerHTML = cardHTML;
+      } catch (err) {
+        console.error(err);
+        document.getElementById('profile-card').innerHTML = `<p>Error fetching profile.</p>`;
+      }
+    }
+
+    fetchProfile();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Task 2 Form</title>
+</head>
+<body style="font-family:Arial, sans-serif; padding:20px;">
+
+  <h2 style="color: #333;">User Registration Form</h2>
+
+  <% if (message) { %>
+    <div style="color:red; margin-bottom:10px;"><%= message %></div>
+  <% } %>
+
+  <form id="userForm" method="POST" action="/submit" style="max-width:400px;">
+    <label for="name">Name:</label><br>
+    <input type="text" id="name" name="name" style="width:100%; margin-bottom:10px;"><br>
+
+    <label for="email">Email:</label><br>
+    <input type="email" id="email" name="email" style="width:100%; margin-bottom:10px;"><br>
+
+    <label for="age">Age:</label><br>
+    <input type="number" id="age" name="age" style="width:100%; margin-bottom:10px;"><br>
+
+    <label for="password">Password:</label><br>
+    <input type="password" id="password" name="password" style="width:100%; margin-bottom:10px;"><br>
+
+    <input type="submit" value="Submit" style="padding:5px 10px;">
+  </form>
+
+  <script>
+    const form = document.getElementById('userForm');
+    
+    form.onsubmit = function(e) {
+      const messageDiv = document.querySelector('div');
+      if(messageDiv) messageDiv.textContent = "";
+      
+      const name = form.name.value.trim();
+      const email = form.email.value.trim();
+      const age = form.age.value;
+      const password = form.password.value;
+
+      if(!name || !email || !age || !password){
+        alert("All fields are required!");
+        e.preventDefault();
+        return false;
+      }
+
+      if(age < 18){
+        alert("You must be at least 18 years old.");
+        e.preventDefault();
+        return false;
+      }
+
+      if(password.length < 6){
+        alert("Password must be at least 6 characters.");
+        e.preventDefault();
+        return false;
+      }
+    }
+  </script>
+
+</body>
+</html>

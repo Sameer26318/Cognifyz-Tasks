@@ -1,0 +1,51 @@
+body {
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #4a90e2, #50c878);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.bg-gradient {
+  background: linear-gradient(90deg, #007bff, #00bcd4);
+}
+
+.form-card {
+  border-radius: 15px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.submit-btn {
+  background-color: #007bff;
+  border: none;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.submit-btn:hover {
+  background-color: #0056b3;
+  transform: scale(1.03);
+}
+
+.submitted-data .card {
+  border-left: 4px solid #007bff;
+}
+
+footer {
+  margin-top: auto;
+}
+
+/* Responsive Tweaks */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 1.8rem;
+  }
+
+  .form-card {
+    padding: 1.5rem;
+  }
+}

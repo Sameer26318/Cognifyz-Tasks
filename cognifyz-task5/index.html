@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task 5 API Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <h1>API Items Dashboard</h1>
+
+    <!-- Add new item -->
+    <form id="itemForm">
+      <input type="text" id="name" placeholder="Name" required>
+      <input type="text" id="description" placeholder="Description" required>
+      <button type="submit">Add Item</button>
+    </form>
+
+    <!-- Search bar -->
+    <input type="text" id="search" placeholder="Search items..." />
+
+    <!-- Notifications -->
+    <div id="notification" class="hidden"></div>
+
+    <!-- Items list -->
+    <ul id="itemsList"></ul>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

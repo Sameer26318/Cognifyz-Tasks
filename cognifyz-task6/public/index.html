@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task6 App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+
+    <!-- Authentication -->
+    <div id="auth" class="card">
+      <h2>Login / Register</h2>
+      <input type="text" id="username" placeholder="Username">
+      <input type="password" id="password" placeholder="Password">
+      <div class="btns">
+        <button onclick="registerUser()">Register</button>
+        <button onclick="loginUser()">Login</button>
+      </div>
+    </div>
+
+    <!-- Items Section -->
+    <div id="items" class="card hidden">
+      <div class="header">
+        <h2>Your Items</h2>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+      </div>
+
+      <div class="add-item">
+        <input type="text" id="itemName" placeholder="Item Name">
+        <input type="text" id="itemDesc" placeholder="Item Description">
+        <button onclick="addItem()">Add Item</button>
+      </div>
+
+      <ul id="itemList" class="item-list"></ul>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
